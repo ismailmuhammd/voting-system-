@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="author" content="Ismail Muhammad Ahmad">
+    <meta name="title" content="Assudan CBT System Login page">
+    <meta name="description" content="Assudan CBT for CBT">
+    <title>Assudan CBT | Login page</title>
+    <link rel="stylesheet" href="../libraries/fas-style/CSS/all.min.css">
+    <style>
+        :root {
+            --primary-color: #004d4d;
+            --secondary-color: #04aa6d;
+            --warning-color: #ff9900;
+            --light-grey: light grey;
+        }
+
+        * {
+            font-family: sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .group {
+            padding: 0.5rem;
+            flex: 1;
+        }
+
+        .group.group-head {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .group.group-head ul {
+            list-style: none;
+            margin: 2rem 0;
+            padding: 0;
+        }
+
+        .group-head ul li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            padding: 0.2rem 0.5rem;
+        }
+
+        ul li i {
+            flex-shrink: 0;
+            border-radius: 50%;
+            margin-right: 1.3rem;
+            font-size: 1.7rem;
+            color: var(--warning-color);
+        }
+
+        .group.form-data {
+            background-color: #f5f5f9;
+        }
+
+        .group.form-data form {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            background-color: #f5f5f9;
+            border-radius: 10px;
+            padding: 1rem 0;
+        }
+
+        .input-over {
+            position: relative;
+            width: 90%;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        form input {
+            width: 90%;
+            padding: 0.7rem;
+            border: #ccc solid 1px;
+            outline: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            padding-right: 1.5rem;
+        }
+
+        .input-over i {
+            position: absolute;
+            right: 7%;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 0.9rem 0.15rem;
+        }
+
+        .input-over label {
+            position: absolute;
+            left: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        input:focus {
+            border: var(--primary-color) solid 2px;
+            box-shadow: 0 2px 5px rgba(10, 200, 200, 0.5);
+        }
+
+        input:focus~label,
+        input:valid~label {
+            transform: translateY(-30px);
+            background-color: #fff;
+        }
+
+        form button {
+            font-size: 1rem;
+            background-color: var(--primary-color);
+            border: none;
+            color: #fff;
+            padding: 10px;
+            width: 60%;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        #error {
+            color: rgba(250, 20, 20, 0.7);
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        @media(min-width: 500px) {
+            .container {
+                flex-direction: row;
+                width: 100%;
+            }
+
+            p {
+                font-size: 1.2rem;
+            }
+
+            h4 {
+                font-size: 1.5rem;
+            }
+
+            label {
+                font-weight: 400;
+            }
+
+            input {
+                padding: 2rem;
+            }
+        }
+    </style>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="group group-head">
+            <h2>Welcome Back to Assudan CBT</h2>
+            <p>Welcome back to Assudan CBT platform hope you enjoy with our services, your exams matters!</p>
+            <ul>
+                <li>
+                    <i class="fas fa-mobile-alt"></i>
+                    <div>
+                        <h4>Mobile Friendly</h4>
+                        <p>Exam conveniently from your smartphone.</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h4>Secured and Faster</h4>
+                        <p>End to end encryption and faster</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-id-card"></i>
+                    <div>
+                        <h4>Examiner ID Verification</h4>
+                        <p>Need for identity number verification before exam</p>
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="group form-data">
+            <form method="post" enctype="multipart/form-data" id="form">
+
+                <div class="input-over">
+                    <input type="text" name="examinerId" required>
+                    <label>Examiner ID</label>
+                    <i class="fas fa-id-card"></i>
+                </div>
+
+                <div class="input-over">
+                    <input type="password" name="password" id="password" required>
+                    <label>Password</label>
+                    <i class="fas fa-eye" id="pass" onclick="user.showPassword('pass','password')"></i>
+                </div>
+
+                <div id="error"></div>
+                <button>Submit</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        class Registration {
+            constructor() {
+                this.timeout = null;
+            }
+
+            error(message) {
+                var mes = document.getElementById('error');
+                mes.innerHTML = message;
+                clearTimeout(this.timeout);
+                this.timeout = setTimeout(() => {
+                    mes.innerHTML = '';
+                }, 3000);
+            }
+
+            showPassword(i, pass) {
+                var p = document.getElementById(pass);
+                var eyeicon = document.getElementById(i)
+                if (p.type == "password") {
+                    p.setAttribute('type', 'text');
+                    eyeicon.classList.remove('fa-eye');
+                    eyeicon.classList.add('fa-eye-slash');
+                } else {
+                    p.setAttribute('type', 'password');
+                    eyeicon.classList.remove('fa-eye-slash');
+                    eyeicon.classList.add('fa-eye');
+                }
+            }
+
+            isExaminerID(id) {
+                var regx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regx.test(id);
+            }
+
+        }
+        //object of class
+        const user = new Registration();
+        var form = document.getElementById("form");
+        form.addEventListener("submit", (e) => {
+            const inputs = form.elements;
+            e.preventDefault();
+            var isValid = false;
+            if (inputs[0].value == '' || !inputs[0].value.match(/\s/)) {
+                user.error("Please enter a valid ID");
+            } else if (inputs[1].value.length < 4) {
+                user.error("Please enter a valid password")
+            } else {
+                isValid = true;
+            }
+            if (isValid) {
+                var xhr;
+                if (window.XMLHttpRequest) {
+                    xhr = new XMLHttpRequest();
+                } else {
+                    xhr = new ActiveXObject("Microsoft.XMLHTTP");
+                }
+                xhr.open(form.method, "php/login.php", true);
+                xhr.onload = () => {
+                    if (xhr.status == 200 && xhr.readyState == 4) {
+
+                    } else {
+
+                    }
+                }
+                xhr.send(new FormData(this))
+            }
+        });
+    </script>
+</body>
+
+</html>
